@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory - AI Accounting</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <nav class="sidebar">
+            <div class="logo">AI Accounting</div>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="journal.html">Journal</a></li>
+                <li><a href="inventory.html" class="active">Inventory</a></li>
+                <li><a href="invoicing.html">Invoicing</a></li>
+                <li><a href="reports.html">Reports</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <header class="page-header">
+                <h1>Inventory Management</h1>
+                <button class="btn-primary" onclick="showAddItemModal()">+ Add Item</button>
+            </header>
+
+            <div class="inventory-stats">
+                <div class="stat-box">
+                    <h4>Total Items</h4>
+                    <p id="totalItems">0</p>
+                </div>
+                <div class="stat-box">
+                    <h4>Total Value</h4>
+                    <p id="totalValue">₹0.00</p>
+                </div>
+                <div class="stat-box">
+                    <h4>Low Stock Items</h4>
+                    <p id="lowStockItems">0</p>
+                </div>
+            </div>
+
+            <div id="addItemModal" class="modal" style="display:none;">
+                <div class="modal-content">
+                    <span class="close" onclick="closeModal('addItemModal')">&times;</span>
+                    <h2>Add Inventory Item</h2>
+                    <form id="addItemForm">
+                        <div class="form-section">
+                            <h4>Item Details</h4>
+                            <input type="text" id="itemName" placeholder="Item Name *" required />
+                            <input type="text" id="itemCategory" placeholder="Category" />
+                            <textarea id="itemDescription" placeholder="Description" rows="2"></textarea>
+                        </div>
+
+                        <div class="form-section">
+                            <h4>Supplier Information</h4>
+                            <input type="text" id="supplierName" placeholder="Supplier Name" />
+                            <input type="text" id="invoiceNumber" placeholder="Invoice Number" />
+                            <input type="date" id="purchaseDate" />
+                        </div>
+
+                        <div class="form-section">
+                            <h4>Pricing & Tax</h4>
+                            <input type="number" id="purchaseCost" placeholder="Purchase Cost (₹) *" step="0.01" required />
+                            <input type="number" id="salesPrice" placeholder="Sales Price (₹) *" step="0.01" required />
+                            <input type="text" id="hsnCode" placeholder="HSN Code" />
+                            <select id="gstPercentage">
+                                <option value="">Select GST %</option>
+                                <option value="0">0%</option>
+                                <option value="5">5%</option>
+                                <option value="12">12%</option>
+                                <option value="18">18%</option>
+                                <option value="28">28%</option>
+                            </select>
+                        </div>
+
+                        <div class="form-section">
+                            <h4>Stock Details</h4>
+                            <input type="number" id="quantity" placeholder="Quantity *" step="1" required />
+                            <input type="text" id="unit" placeholder="Unit (pcs, kg, ltr, etc.)" />
+                            <input type="number" id="reorderLevel" placeholder="Reorder Level" step="1" />
+                        </div>
+
+                        <button type="submit" class="btn-primary">Add Item</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="inventory-section">
+                <div class="search-bar">
+                    <input type="text" id="searchInventory" placeholder="Search items..." onkeyup="searchInventory()" />
+                    <select id="categoryFilter" onchange="filterInventory()">
+                        <option value="">All Categories</option>
+                    </select>
+                </div>
+
+                <table class="inventory-table">
+                    <thead>
+                        <tr>
+                            <th>Item Name</th>
+                            <th>Category</th>
+                            <th>HSN Code</th>
+                            <th>Purchase Cost</th>
+                            <th>Sales Price</th>
+                            <th>GST %</th>
+                            <th>Quantity</th>
+                            <th>Total Value</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventoryList">
+                        <tr>
+                            <td colspan="9" class="no-data">No inventory items yet</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="editItemModal" class="modal" style="display:none;">
+                <div class="modal-content">
+                    <span class="close" onclick="closeModal('editItemModal')">&times;</span>
+                    <h2>Edit Inventory Item</h2>
+                    <form id="editItemForm">
+                        <input type="hidden" id="editItemId" />
+                        <input type="text" id="editItemName" placeholder="Item Name *" required />
+                        <input type="number" id="editPurchaseCost" placeholder="Purchase Cost (₹)" step="0.01" />
+                        <input type="number" id="editSalesPrice" placeholder="Sales Price (₹)" step="0.01" />
+                        <input type="number" id="editQuantity" placeholder="Quantity" step="1" />
+                        <button type="submit" class="btn-primary">Update Item</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="inventory.js"></script>
+</body>
+</html>

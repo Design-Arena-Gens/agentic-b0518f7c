@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Firm - AI Accounting</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="register-container">
+        <div class="register-card">
+            <h1>Register Your Firm</h1>
+            <form id="registrationForm">
+                <div class="form-section">
+                    <h3>Organization Details</h3>
+                    <input type="text" id="firmName" placeholder="Firm Name *" required />
+                    <input type="text" id="firmAddress" placeholder="Firm Address *" required />
+                    <input type="tel" id="firmPhone" placeholder="Phone Number *" required />
+                    <input type="email" id="firmEmail" placeholder="Email Address *" required />
+                </div>
+
+                <div class="form-section">
+                    <h3>Taxation Details</h3>
+                    <input type="text" id="panNumber" placeholder="PAN Number *" required />
+                    <input type="text" id="tanNumber" placeholder="TAN Number" />
+                    <input type="text" id="cinNumber" placeholder="CIN Number" />
+                </div>
+
+                <div class="form-section">
+                    <h3>GST Details</h3>
+                    <input type="text" id="gstNumber" placeholder="GST Number *" required />
+                    <select id="gstType" required>
+                        <option value="">Select GST Type *</option>
+                        <option value="regular">Regular</option>
+                        <option value="composition">Composition</option>
+                        <option value="unregistered">Unregistered</option>
+                    </select>
+                </div>
+
+                <div class="form-section">
+                    <h3>Banking Details</h3>
+                    <input type="text" id="bankName" placeholder="Bank Name *" required />
+                    <input type="text" id="accountNumber" placeholder="Account Number *" required />
+                    <input type="text" id="ifscCode" placeholder="IFSC Code *" required />
+                    <input type="text" id="branchName" placeholder="Branch Name" />
+                </div>
+
+                <div class="form-section">
+                    <h3>Security Setup</h3>
+                    <input type="password" id="pin" placeholder="4-Digit PIN *" maxlength="4" required />
+                    <input type="password" id="confirmPinReg" placeholder="Confirm PIN *" maxlength="4" required />
+
+                    <select id="securityQ1" required>
+                        <option value="">Security Question 1 *</option>
+                        <option value="What is your mother's maiden name?">What is your mother's maiden name?</option>
+                        <option value="What was your first pet's name?">What was your first pet's name?</option>
+                        <option value="What city were you born in?">What city were you born in?</option>
+                    </select>
+                    <input type="text" id="answer1" placeholder="Answer 1 *" required />
+
+                    <select id="securityQ2" required>
+                        <option value="">Security Question 2 *</option>
+                        <option value="What was your first school's name?">What was your first school's name?</option>
+                        <option value="What is your favorite book?">What is your favorite book?</option>
+                        <option value="What was your childhood nickname?">What was your childhood nickname?</option>
+                    </select>
+                    <input type="text" id="answer2" placeholder="Answer 2 *" required />
+
+                    <select id="securityQ3" required>
+                        <option value="">Security Question 3 *</option>
+                        <option value="What is your father's middle name?">What is your father's middle name?</option>
+                        <option value="What was your first job?">What was your first job?</option>
+                        <option value="What is your favorite food?">What is your favorite food?</option>
+                    </select>
+                    <input type="text" id="answer3" placeholder="Answer 3 *" required />
+                </div>
+
+                <button type="submit" class="register-submit-btn">Register Firm</button>
+                <button type="button" class="back-btn" onclick="window.location.href='index.html'">Back to Login</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="register.js"></script>
+</body>
+</html>

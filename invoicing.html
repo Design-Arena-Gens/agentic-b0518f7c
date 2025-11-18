@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoicing - AI Accounting</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <nav class="sidebar">
+            <div class="logo">AI Accounting</div>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="journal.html">Journal</a></li>
+                <li><a href="inventory.html">Inventory</a></li>
+                <li><a href="invoicing.html" class="active">Invoicing</a></li>
+                <li><a href="reports.html">Reports</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <header class="page-header">
+                <h1>Invoicing</h1>
+                <button class="btn-primary" onclick="showCreateInvoiceModal()">+ Create Invoice</button>
+            </header>
+
+            <div class="invoice-stats">
+                <div class="stat-box">
+                    <h4>Total Invoices</h4>
+                    <p id="totalInvoices">0</p>
+                </div>
+                <div class="stat-box">
+                    <h4>Paid</h4>
+                    <p id="paidInvoices">₹0.00</p>
+                </div>
+                <div class="stat-box">
+                    <h4>Pending</h4>
+                    <p id="pendingInvoices">₹0.00</p>
+                </div>
+            </div>
+
+            <div id="createInvoiceModal" class="modal" style="display:none;">
+                <div class="modal-content large">
+                    <span class="close" onclick="closeModal('createInvoiceModal')">&times;</span>
+                    <h2>Create Invoice</h2>
+                    <form id="createInvoiceForm">
+                        <div class="invoice-form-grid">
+                            <div class="form-section">
+                                <h4>Invoice Details</h4>
+                                <input type="text" id="invoiceNumber" placeholder="Invoice Number *" required />
+                                <input type="date" id="invoiceDate" required />
+                                <input type="date" id="dueDate" placeholder="Due Date" />
+                                <select id="invoiceType">
+                                    <option value="sales">Sales Invoice</option>
+                                    <option value="purchase">Purchase Invoice</option>
+                                    <option value="proforma">Proforma Invoice</option>
+                                </select>
+                            </div>
+
+                            <div class="form-section">
+                                <h4>Customer/Vendor Details</h4>
+                                <input type="text" id="customerName" placeholder="Name *" required />
+                                <input type="text" id="customerAddress" placeholder="Address" />
+                                <input type="text" id="customerGST" placeholder="GST Number" />
+                                <input type="tel" id="customerPhone" placeholder="Phone" />
+                                <input type="email" id="customerEmail" placeholder="Email" />
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4>Items</h4>
+                            <div id="invoiceItems">
+                                <div class="invoice-item-row">
+                                    <input type="text" class="item-name" placeholder="Item Name" />
+                                    <input type="number" class="item-quantity" placeholder="Qty" step="1" />
+                                    <input type="number" class="item-price" placeholder="Price" step="0.01" />
+                                    <select class="item-gst">
+                                        <option value="0">0%</option>
+                                        <option value="5">5%</option>
+                                        <option value="12">12%</option>
+                                        <option value="18">18%</option>
+                                        <option value="28">28%</option>
+                                    </select>
+                                    <input type="text" class="item-hsn" placeholder="HSN" />
+                                    <span class="item-total">₹0.00</span>
+                                    <button type="button" class="btn-remove" onclick="removeInvoiceItem(this)">×</button>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-secondary" onclick="addInvoiceItem()">+ Add Item</button>
+                        </div>
+
+                        <div class="invoice-totals">
+                            <div class="totals-grid">
+                                <span>Subtotal:</span>
+                                <span id="invoiceSubtotal">₹0.00</span>
+
+                                <span>CGST:</span>
+                                <span id="invoiceCGST">₹0.00</span>
+
+                                <span>SGST:</span>
+                                <span id="invoiceSGST">₹0.00</span>
+
+                                <span>IGST:</span>
+                                <span id="invoiceIGST">₹0.00</span>
+
+                                <span><strong>Total:</strong></span>
+                                <span><strong id="invoiceTotal">₹0.00</strong></span>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <textarea id="invoiceNotes" placeholder="Notes/Terms & Conditions" rows="3"></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Save Invoice</button>
+                            <button type="button" class="btn-secondary" onclick="previewInvoice()">Preview</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="invoice-section">
+                <div class="filters">
+                    <input type="text" id="searchInvoice" placeholder="Search invoices..." onkeyup="searchInvoices()" />
+                    <select id="statusFilter" onchange="filterInvoices()">
+                        <option value="">All Status</option>
+                        <option value="paid">Paid</option>
+                        <option value="pending">Pending</option>
+                        <option value="overdue">Overdue</option>
+                    </select>
+                    <input type="date" id="filterFromDate" />
+                    <input type="date" id="filterToDate" />
+                    <button class="btn-secondary" onclick="filterInvoices()">Filter</button>
+                </div>
+
+                <table class="invoice-table">
+                    <thead>
+                        <tr>
+                            <th>Invoice No.</th>
+                            <th>Date</th>
+                            <th>Customer/Vendor</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoiceList">
+                        <tr>
+                            <td colspan="7" class="no-data">No invoices yet</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="invoicePreviewModal" class="modal" style="display:none;">
+                <div class="modal-content large">
+                    <span class="close" onclick="closeModal('invoicePreviewModal')">&times;</span>
+                    <div id="invoicePreviewContent" class="invoice-preview"></div>
+                    <div class="preview-actions">
+                        <button class="btn-primary" onclick="downloadInvoice()">Download PDF</button>
+                        <button class="btn-secondary" onclick="printInvoice()">Print</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="invoicing.js"></script>
+</body>
+</html>

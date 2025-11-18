@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - AI Accounting</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <nav class="sidebar">
+            <div class="logo">AI Accounting</div>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="journal.html">Journal</a></li>
+                <li><a href="inventory.html">Inventory</a></li>
+                <li><a href="invoicing.html">Invoicing</a></li>
+                <li><a href="reports.html" class="active">Reports</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <header class="page-header">
+                <h1>Financial Reports</h1>
+            </header>
+
+            <div class="reports-section">
+                <div class="report-filters">
+                    <h3>Report Parameters</h3>
+                    <select id="reportType" onchange="updateReportForm()">
+                        <option value="">Select Report Type</option>
+                        <option value="trial-balance">Trial Balance</option>
+                        <option value="profit-loss">Profit & Loss Statement</option>
+                        <option value="balance-sheet">Balance Sheet</option>
+                        <option value="cash-flow">Cash Flow Statement</option>
+                        <option value="ledger">Ledger Account</option>
+                        <option value="day-book">Day Book</option>
+                        <option value="sales-register">Sales Register</option>
+                        <option value="purchase-register">Purchase Register</option>
+                        <option value="gst-report">GST Report</option>
+                        <option value="stock-summary">Stock Summary</option>
+                    </select>
+
+                    <div id="dateRangeFilter">
+                        <label>From Date:</label>
+                        <input type="date" id="reportFromDate" />
+                        <label>To Date:</label>
+                        <input type="date" id="reportToDate" />
+                    </div>
+
+                    <div id="accountFilter" style="display:none;">
+                        <label>Select Account:</label>
+                        <select id="accountSelect">
+                            <option value="">Select Account</option>
+                            <option value="cash">Cash</option>
+                            <option value="bank">Bank</option>
+                            <option value="sales">Sales</option>
+                            <option value="purchases">Purchases</option>
+                            <option value="expenses">Expenses</option>
+                            <option value="debtors">Debtors</option>
+                            <option value="creditors">Creditors</option>
+                        </select>
+                    </div>
+
+                    <button class="btn-primary" onclick="generateReport()">Generate Report</button>
+                    <button class="btn-secondary" onclick="exportReport()">Export to Excel</button>
+                    <button class="btn-secondary" onclick="downloadPDF()">Download PDF</button>
+                </div>
+
+                <div id="reportContent" class="report-content">
+                    <div class="report-placeholder">
+                        <p>Select a report type and click "Generate Report" to view financial statements</p>
+                    </div>
+                </div>
+
+                <!-- Trial Balance Template -->
+                <div id="trialBalanceTemplate" style="display:none;">
+                    <div class="report-header">
+                        <h2 id="firmNameReport"></h2>
+                        <h3>Trial Balance</h3>
+                        <p>For the period: <span id="reportPeriod"></span></p>
+                    </div>
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Account Name</th>
+                                <th>Debit (₹)</th>
+                                <th>Credit (₹)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="trialBalanceData">
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th>Total</th>
+                                <th id="totalDebitTB">₹0.00</th>
+                                <th id="totalCreditTB">₹0.00</th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <!-- P&L Statement Template -->
+                <div id="profitLossTemplate" style="display:none;">
+                    <div class="report-header">
+                        <h2 id="firmNamePL"></h2>
+                        <h3>Profit & Loss Statement</h3>
+                        <p>For the period: <span id="periodPL"></span></p>
+                    </div>
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Particulars</th>
+                                <th>Amount (₹)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="section-header"><td colspan="2"><strong>Revenue</strong></td></tr>
+                            <tr><td>Sales Revenue</td><td id="salesRevenue">₹0.00</td></tr>
+                            <tr><td>Other Income</td><td id="otherIncome">₹0.00</td></tr>
+                            <tr class="total-row"><td><strong>Total Revenue</strong></td><td id="totalRevenuePL">₹0.00</td></tr>
+
+                            <tr class="section-header"><td colspan="2"><strong>Expenses</strong></td></tr>
+                            <tr><td>Cost of Goods Sold</td><td id="cogs">₹0.00</td></tr>
+                            <tr><td>Operating Expenses</td><td id="opExpenses">₹0.00</td></tr>
+                            <tr><td>Interest & Finance Charges</td><td id="financeCharges">₹0.00</td></tr>
+                            <tr class="total-row"><td><strong>Total Expenses</strong></td><td id="totalExpensesPL">₹0.00</td></tr>
+
+                            <tr class="highlight-row"><td><strong>Net Profit/Loss</strong></td><td id="netProfitLoss">₹0.00</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Balance Sheet Template -->
+                <div id="balanceSheetTemplate" style="display:none;">
+                    <div class="report-header">
+                        <h2 id="firmNameBS"></h2>
+                        <h3>Balance Sheet</h3>
+                        <p>As on: <span id="dateBS"></span></p>
+                    </div>
+                    <div class="balance-sheet-grid">
+                        <div class="bs-column">
+                            <h4>Liabilities</h4>
+                            <table class="report-table">
+                                <tbody>
+                                    <tr><td>Capital</td><td id="capital">₹0.00</td></tr>
+                                    <tr><td>Reserves & Surplus</td><td id="reserves">₹0.00</td></tr>
+                                    <tr><td>Long-term Loans</td><td id="ltLoans">₹0.00</td></tr>
+                                    <tr><td>Current Liabilities</td><td id="currentLiab">₹0.00</td></tr>
+                                    <tr class="total-row"><td><strong>Total</strong></td><td id="totalLiab">₹0.00</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="bs-column">
+                            <h4>Assets</h4>
+                            <table class="report-table">
+                                <tbody>
+                                    <tr><td>Fixed Assets</td><td id="fixedAssets">₹0.00</td></tr>
+                                    <tr><td>Current Assets</td><td id="currentAssets">₹0.00</td></tr>
+                                    <tr><td>Stock</td><td id="stock">₹0.00</td></tr>
+                                    <tr><td>Cash & Bank</td><td id="cashBank">₹0.00</td></tr>
+                                    <tr class="total-row"><td><strong>Total</strong></td><td id="totalAssets">₹0.00</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cash Flow Statement Template -->
+                <div id="cashFlowTemplate" style="display:none;">
+                    <div class="report-header">
+                        <h2 id="firmNameCF"></h2>
+                        <h3>Cash Flow Statement</h3>
+                        <p>For the period: <span id="periodCF"></span></p>
+                    </div>
+                    <table class="report-table">
+                        <tbody>
+                            <tr class="section-header"><td colspan="2"><strong>Operating Activities</strong></td></tr>
+                            <tr><td>Cash from Operations</td><td id="cashFromOps">₹0.00</td></tr>
+                            <tr class="total-row"><td><strong>Net Cash from Operating</strong></td><td id="netOperating">₹0.00</td></tr>
+
+                            <tr class="section-header"><td colspan="2"><strong>Investing Activities</strong></td></tr>
+                            <tr><td>Purchase of Assets</td><td id="assetPurchase">₹0.00</td></tr>
+                            <tr class="total-row"><td><strong>Net Cash from Investing</strong></td><td id="netInvesting">₹0.00</td></tr>
+
+                            <tr class="section-header"><td colspan="2"><strong>Financing Activities</strong></td></tr>
+                            <tr><td>Loans Received/Repaid</td><td id="loansChange">₹0.00</td></tr>
+                            <tr class="total-row"><td><strong>Net Cash from Financing</strong></td><td id="netFinancing">₹0.00</td></tr>
+
+                            <tr class="highlight-row"><td><strong>Net Change in Cash</strong></td><td id="netCashChange">₹0.00</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="reports.js"></script>
+</body>
+</html>

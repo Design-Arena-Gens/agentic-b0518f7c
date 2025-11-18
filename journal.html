@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journal - AI Accounting</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <nav class="sidebar">
+            <div class="logo">AI Accounting</div>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="journal.html" class="active">Journal</a></li>
+                <li><a href="inventory.html">Inventory</a></li>
+                <li><a href="invoicing.html">Invoicing</a></li>
+                <li><a href="reports.html">Reports</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <header class="page-header">
+                <h1>Journal Entries</h1>
+                <button class="btn-primary" onclick="showJournalEntryModal()">+ New Entry</button>
+            </header>
+
+            <div class="journal-section">
+                <div class="entry-methods">
+                    <div class="method-card" onclick="showManualEntry()">
+                        <h3>📝 Manual Entry</h3>
+                        <p>Create journal entries manually with debit and credit accounts</p>
+                    </div>
+                    <div class="method-card" onclick="showAIEntry()">
+                        <h3>🤖 AI-Powered Entry</h3>
+                        <p>Describe transaction in English, Hinglish, or Hindi</p>
+                    </div>
+                </div>
+
+                <div id="manualEntryModal" class="modal" style="display:none;">
+                    <div class="modal-content">
+                        <span class="close" onclick="closeModal('manualEntryModal')">&times;</span>
+                        <h2>Manual Journal Entry</h2>
+                        <form id="manualEntryForm">
+                            <input type="date" id="entryDate" required />
+                            <input type="text" id="voucherNo" placeholder="Voucher Number" required />
+
+                            <div id="journalLines">
+                                <div class="journal-line">
+                                    <select class="account-select" required>
+                                        <option value="">Select Account</option>
+                                        <option value="cash">Cash</option>
+                                        <option value="bank">Bank</option>
+                                        <option value="sales">Sales</option>
+                                        <option value="purchases">Purchases</option>
+                                        <option value="expenses">Expenses</option>
+                                        <option value="debtors">Debtors</option>
+                                        <option value="creditors">Creditors</option>
+                                        <option value="capital">Capital</option>
+                                        <option value="drawings">Drawings</option>
+                                        <option value="stock">Stock</option>
+                                    </select>
+                                    <input type="number" placeholder="Debit" step="0.01" class="debit-input" />
+                                    <input type="number" placeholder="Credit" step="0.01" class="credit-input" />
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn-secondary" onclick="addJournalLine()">+ Add Line</button>
+                            <textarea id="narration" placeholder="Narration" rows="3"></textarea>
+
+                            <div class="totals-row">
+                                <span>Total Debit: <strong id="totalDebit">₹0.00</strong></span>
+                                <span>Total Credit: <strong id="totalCredit">₹0.00</strong></span>
+                            </div>
+
+                            <button type="submit" class="btn-primary">Save Entry</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="aiEntryModal" class="modal" style="display:none;">
+                    <div class="modal-content">
+                        <span class="close" onclick="closeModal('aiEntryModal')">&times;</span>
+                        <h2>AI-Powered Journal Entry</h2>
+                        <form id="aiEntryForm">
+                            <input type="date" id="aiEntryDate" required />
+
+                            <label>Transaction Description</label>
+                            <select id="language">
+                                <option value="en">English</option>
+                                <option value="hi">Hindi (हिंदी)</option>
+                                <option value="hinglish">Hinglish</option>
+                            </select>
+
+                            <textarea id="transactionDescription" placeholder="e.g., 'goods sold to A for Rs 5000' or 'माल बेचा A को 5000 रुपये में' or 'A ko 5000 me maal becha'" rows="4" required></textarea>
+
+                            <div class="additional-details">
+                                <input type="number" id="aiAmount" placeholder="Amount (₹)" step="0.01" required />
+                                <input type="number" id="stockQuantity" placeholder="Stock Quantity (if applicable)" step="1" />
+                                <input type="number" id="pricePerUnit" placeholder="Price per Unit (₹)" step="0.01" />
+                            </div>
+
+                            <button type="button" class="btn-secondary" onclick="generateJournalEntry()">🤖 Generate Entry</button>
+
+                            <div id="generatedEntry" style="display:none;">
+                                <h3>Generated Journal Entry</h3>
+                                <div id="entryPreview" class="entry-preview"></div>
+                                <button type="submit" class="btn-primary">Save Entry</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="journal-list">
+                    <h3>Recent Journal Entries</h3>
+                    <div class="filters">
+                        <input type="date" id="filterStartDate" placeholder="Start Date" />
+                        <input type="date" id="filterEndDate" placeholder="End Date" />
+                        <button class="btn-secondary" onclick="filterEntries()">Filter</button>
+                    </div>
+
+                    <table class="journal-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Voucher No.</th>
+                                <th>Account</th>
+                                <th>Debit (₹)</th>
+                                <th>Credit (₹)</th>
+                                <th>Narration</th>
+                            </tr>
+                        </thead>
+                        <tbody id="journalEntries">
+                            <tr>
+                                <td colspan="6" class="no-data">No journal entries yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="journal.js"></script>
+</body>
+</html>
